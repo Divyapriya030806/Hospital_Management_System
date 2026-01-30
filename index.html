@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <h1>Hospital Management System</h1>
+        <div class="nav-links">
+            <button onclick="showPage('registration')">Patient Registration</button>
+            <button onclick="showPage('schedule')">Doctor Schedule</button>
+        </div>
+    </nav>
+
+    <div id="registration" class="page active">
+        <h2>Patient Registration</h2>
+        <form id="patientForm">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" required>
+                <span class="error" id="nameError"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="age">Age:</label>
+                <input type="number" id="age" min="1" max="120" required>
+                <span class="error" id="ageError"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="contact">Contact:</label>
+                <input type="tel" id="contact" required>
+                <span class="error" id="contactError"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+                <span class="error" id="emailError"></span>
+            </div>
+            
+            <button type="submit">Register Patient</button>
+        </form>
+        
+        <div class="patients-list">
+            <h3>Registered Patients</h3>
+            <table id="patientsTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Contact</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody id="patientsBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="schedule" class="page">
+        <h2>Doctor's Schedule</h2>
+        <table id="scheduleTable">
+            <thead>
+                <tr>
+                    <th>Doctor Name</th>
+                    <th>Specialization</th>
+                    <th>Monday</th>
+                    <th>Tuesday</th>
+                    <th>Wednesday</th>
+                    <th>Thursday</th>
+                    <th>Friday</th>
+                </tr>
+            </thead>
+            <tbody id="scheduleBody">
+            </tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
